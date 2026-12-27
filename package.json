@@ -1,0 +1,17 @@
+{
+  "name": "winter-pedalcast",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Replay a day of public bike rentals in Seoul and test how well a forecast picked the busiest two hours.",
+  "homepage": "https://winterlabs.srv1165436.hstgr.cloud/pedalcast/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test projects/pedalcast/model.test.mjs",
+    "start": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "e2e": "python test/flows.py pedalcast"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

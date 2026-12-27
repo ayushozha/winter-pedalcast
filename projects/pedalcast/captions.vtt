@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:04.330
+If you could watch just two hours of bike rentals, when would you start?
+
+00:00:04.690 --> 00:00:09.360
+Pedalcast replays sixty-one days of public bike rentals in Seoul.
+
+00:00:09.780 --> 00:00:14.240
+It’s Friday, November sixteenth, twenty eighteen. The records are hidden.
+
+00:00:14.600 --> 00:00:19.410
+Choose Similar days. The forecast puts the peak between five and seven.
+
+00:00:19.790 --> 00:00:24.040
+Move the window an hour earlier, or stay with the forecast.
+
+00:00:24.450 --> 00:00:29.460
+Now reveal the counts. Three thousand three hundred and two rentals.
+
+00:00:29.840 --> 00:00:33.970
+Right window. The forecast was three hundred and twenty-nine too high.
+
+00:00:34.340 --> 00:00:39.270
+Inspect any hour. Five earlier days supply five real counts.
+
+00:00:39.640 --> 00:00:44.270
+The middle value becomes the estimate. No future weather enters the model.
+
+00:00:44.660 --> 00:00:48.860
+But look at November ninth. The service was off all day.
+
+00:00:49.210 --> 00:00:54.500
+An expensive miss in rental counts. Every closed hour stays in the test.
+
+00:00:54.870 --> 00:01:00.410
+Across all hours, the average error fell by about a third against last week.
+
+00:01:00.790 --> 00:01:05.610
+Filter to days with service gaps, and last week does better.
+
+00:01:06.010 --> 00:01:10.920
+Check the source. Export both forecasts and the records behind them.
+
+00:01:11.320 --> 00:01:15.660
+This is a historical test. Today’s riders need fresh data.
