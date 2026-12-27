@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e2f4ff">
+<title>Pedalcast · Seoul bike rentals</title>
+<link rel="icon" href="assets/bike.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a id="logo" aria-label="Pedalcast home" href="./"><img src="assets/bike.svg" alt="">pedalcast</a>
+  <nav aria-label="Explore">
+    <button data-view="replay" id="dayView" aria-current="page">Day replay</button>
+    <button data-view="results" id="testView">Test results</button>
+    <button data-view="method" id="methodView">Method</button>
+  </nav>
+  <button id="export" class="border" disabled>Export CSV <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M9 2v16m-7-7 7 7 7-7"/></svg></button>
+</header>
+<main>
+<p id="loading" role="status">Preparing the historical replay…</p>
+<noscript>Enable JavaScript to run Pedalcast in your browser.</noscript>
+<section id="replay" hidden aria-labelledby="playTitle">
+  <div id="hero">
+    <img src="assets/rider.png" alt="" id="rider">
+    <div class="intro">
+      <small>Seoul &nbsp; / &nbsp; Oct–Nov 2018 &nbsp; / &nbsp; Historical replay</small>
+      <h1 id="playTitle">When is the rush?</h1>
+      <p>Choose two hours, then check the recorded rentals.</p>
+      <div class="choices">
+        <div class="dates border">
+          <button id="prev" class="arrow back" aria-label="Previous day"></button>
+          <select id="date" aria-label="Replay date"></select>
+          <button id="next" class="arrow" aria-label="Next day"></button>
+        </div>
+        <div class="chooser border"><select id="algorithm" aria-label="Forecast method"></select></div>
+      </div>
+    </div>
+  </div>
+  <div class="board">
+    <div id="chartBox" class="panel">
+      <div class="keys">
+        <h2>Rentals by hour</h2>
+        <span class="forecast">Forecast</span>
+        <span id="actualKey" class="actual" hidden>Recorded</span>
+      </div>
+      <div id="graph"><svg role="img" id="plot" aria-label="Hourly bike rentals in Seoul"></svg>
+      <input type="range" min="0" max="22" step="1" id="slider" aria-label="Start of two-hour window">
+      <div id="hint" hidden></div></div>
+      <div id="tip"><span id="hourTip"></span><button id="hourTable">Hourly data <span aria-hidden="true">↗</span></button></div>
+    </div>
+    <section id="ticket" class="panel" aria-label="Two-hour selection">
+      <div id="receipt" aria-live="polite" aria-atomic="true">
+        <small id="mode"></small>
+        <h2 id="window"></h2>
+        <div id="est"><span>Forecast</span> <strong id="fc"></strong></div>
+        <div id="observed" hidden><span>Recorded</span> <strong id="real"></strong></div>
+      </div>
+      <div id="moves">
+        <button id="earlier" class="arrow back border" aria-label="One hour earlier"></button>
+        <button id="peak">Use forecast peak</button>
+        <button id="later" class="arrow border" aria-label="One hour later"></button>
+      </div>
+      <p id="verdict" hidden></p>
+      <button id="reveal">Reveal actuals</button>
+    </section>
+  </div>
+</section>
+<section id="results" class="article" hidden aria-labelledby="testTitle">
+  <small>Seoul &nbsp; / &nbsp; Oct–Nov 2018 &nbsp; / &nbsp; Backtest</small>
+  <h1 id="testTitle">How did the forecasts compare?</h1>
+  <div class="filters" aria-label="Test period">
+    <button data-filter="all" aria-pressed="true">All dates</button>
+    <button data-filter="oct" aria-pressed="false">October</button>
+    <button data-filter="nov" aria-pressed="false">November</button>
+    <button data-filter="full" aria-pressed="false">Full service</button>
+    <button data-filter="off" aria-pressed="false">Service gaps</button>
+  </div>
+  <div class="panel sheet" id="scorecard">
+    <p id="lead" aria-live="polite"></p>
+    <p id="scope"></p>
+    <table id="scores">
+      <thead><tr><th>Method</th><th>Hourly error</th><th>Peak hits</th><th>Peak gap</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="caption" id="terms"></p>
+  </div>
+  <h2>Explore each day</h2>
+  <p>Each row compares mean absolute error in rentals per hour. Select a date to replay it with Similar days.</p>
+  <div class="panel sheet">
+    <table id="calendar"><thead><tr><th>Date</th><th>Similar days</th><th>Last week</th><th>Hours open</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+<section id="method" class="article" hidden aria-labelledby="methodTitle">
+  <small>Forecast method &nbsp; / &nbsp; Seoul local time</small>
+  <h1 id="methodTitle">Where did that number come from?</h1>
+  <div id="explain" class="panel sheet">
+    <p id="forDay"></p>
+    <label for="inspect">Inspect an hour</label>
+    <div class="chooser border"><select id="inspect"></select></div>
+    <table id="history"><thead><tr><th>Previous date</th><th>Days back</th><th>Penalty</th><th>Rentals</th></tr></thead><tbody></tbody></table>
+    <p id="median" class="answer"></p>
+    <button id="return" class="action">Return to day replay</button>
+  </div>
+  <div class="notes">
+    <article><h2>Similar days</h2>
+      <p>For each target day, find the five nearest earlier days with 24 hours of service. Keep weekdays together and weekends together. Treat holidays as Sundays. Rank by days back, adding 12 for a different day of the week. The more recent date wins a tie. For each hour, take the median of the five counts.</p>
+      <p>The model sees only the calendar and completed days. It never sees the target date’s service status, rental counts or observed weather. Closures and unusual conditions can produce large misses.</p>
+    </article>
+    <article><h2>How we tested</h2>
+      <p>Use December 2017 through August 2018 as initial history. Replay September to compare 12 settings, combining 3, 5, 7 or 9 neighbors with penalties of 4, 12 or 24 days. Choose the lowest absolute error, then freeze those settings for October and November.</p>
+      <p>Issue each day’s estimates before seeing its counts. Add the outcome to history for later days. Last week and Yesterday copy every hourly count, including zeros. Weekly match goes back by whole weeks to the most recent full day of service.</p>
+    </article>
+    <article><h2>How to read the scores</h2>
+      <p>Hourly error averages the absolute differences between forecasts and records, counting closed hours as observed zeros. Smaller values are better. Peak hits count days when the two-hour block with the highest forecast also had the most recorded rentals. The peak gap measures the difference in recorded rentals between the busiest block and the forecast pick.</p>
+      <p>Only days with 24 hours of service enter the peak scores. Tied forecasts take the earliest block. Tied recorded peaks all count as hits. Every block starts on the hour and ends within that date.</p>
+    </article>
+    <article><h2>What the data covers</h2>
+      <p>The source contains 8,760 citywide hourly observations. It marks 295 hours as out of service. The replay shows recorded rentals and cannot identify unavailable bikes, unmet demand or station locations. It does not predict today’s trips or direct dispatch.</p>
+      <p>Adapted from <a href="https://doi.org/10.24432/C5F62R">S. Easwaramoorthy’s Seoul Bike Sharing Demand</a> (UCI, 2020), under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We grouped rental counts, dates, holidays and service status by day and omitted other fields. <a href="data/seoul.json">See the data</a>.</p>
+    </article>
+  </div>
+</section>
+</main>
+<footer><a href="https://doi.org/10.24432/C5F62R">UCI · Seoul Bike Sharing Demand</a><span>Easwaramoorthy, 2020 &nbsp;·&nbsp; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Adapted</span>
+<span id="downloadText" role="status"></span></footer>
+<dialog id="drawer" aria-labelledby="dataTitle">
+  <form method="dialog"><h2 id="dataTitle">Hourly data</h2><button aria-label="Close hourly data" class="border">Close</button></form>
+  <p id="caption"></p>
+  <table id="byHour"><thead></thead><tbody></tbody></table>
+</dialog>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
